@@ -11,7 +11,7 @@ import {
 export const siteConfig = {
   name: "BrokerNotes",
   description:
-    "AI-assisted, compliance-grade file notes for Australian mortgage brokers. Capture client conversations, track loan stages and keep a Best Interests Duty audit trail.",
+    "AI-assisted, compliance-grade file notes for mortgage brokers. Capture client conversations, track loan stages and keep a Best Interests Duty audit trail.",
 } as const;
 
 export type NavItem = {
