@@ -9,6 +9,7 @@ import type { AuthUserDto } from "@broker-notes/shared/dto";
 import { safeRedirect } from "@/lib/auth/redirect";
 
 import { api } from "./client";
+import { withWakeRetry } from "./wake";
 
 export type AuthFormState<T> = {
   /** Form-level error (e.g. wrong credentials). */
@@ -44,7 +45,7 @@ export async function registerAction(
   const parsed = registerSchema.safeParse(raw);
   if (!parsed.success) return { fieldErrors: toFieldErrors(parsed.error), values };
 
-  const res = await api<AuthUserDto>("POST", "/auth/register", parsed.data);
+  const res = await withWakeRetry(() => api<AuthUserDto>("POST", "/auth/register", parsed.data));
   if (!res.ok) {
     return res.field
       ? { fieldErrors: { [res.field]: res.error } as FieldErrors<RegisterInput>, values }
@@ -64,7 +65,7 @@ export async function loginAction(
   const parsed = loginSchema.safeParse(raw);
   if (!parsed.success) return { fieldErrors: toFieldErrors(parsed.error), values };
 
-  const res = await api<AuthUserDto>("POST", "/auth/login", parsed.data);
+  const res = await withWakeRetry(() => api<AuthUserDto>("POST", "/auth/login", parsed.data));
   if (!res.ok) return { error: res.error, values };
   go(safeRedirect(formData.get("callbackUrl")));
   return {};

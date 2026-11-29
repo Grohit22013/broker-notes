@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { AlertCircle } from "lucide-react";
 
 import { FormField } from "@/components/auth/form-field";
@@ -8,6 +8,7 @@ import { SubmitButton } from "@/components/auth/submit-button";
 import { PASSWORD_MIN } from "@broker-notes/shared/auth/constants";
 import type { RegisterInput } from "@broker-notes/shared/auth/validation";
 import { registerAction, type AuthFormState } from "@/lib/api/auth-actions";
+import { wakeApi } from "@/lib/api/wake";
 
 const initialState: AuthFormState<RegisterInput> = {};
 
@@ -16,6 +17,8 @@ export type RegisterInvite = { token: string; email: string };
 
 export function RegisterForm({ invite }: { invite?: RegisterInvite }) {
   const [state, formAction, pending] = useActionState(registerAction, initialState);
+  // Free hosting sleeps when idle: start waking the API while the user types.
+  useEffect(wakeApi, []);
 
   return (
     <form action={formAction} className="space-y-5" noValidate>
