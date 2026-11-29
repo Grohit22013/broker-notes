@@ -34,8 +34,7 @@ export default async function HomePage() {
   return (
     <div className="container-page">
       <section className="py-12 md:py-20">
-        <p className="text-primary text-sm font-medium">For Australian mortgage brokers</p>
-        <h1 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">
+        <h1 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">
           File notes that keep up with every client conversation.
         </h1>
         <p className="text-muted-foreground mt-4 max-w-xl text-base md:text-lg">
